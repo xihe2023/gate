@@ -69,7 +69,12 @@ jobs:
           CHECK_TIMEOUT: ${{ github.event.inputs.timeout || '25' }}
           MAX_CHECK_NODES: ${{ github.event.inputs.max_nodes || '0' }}
           MIN_SUCCESS_RATIO: '0'
-        run: python vpngate.py
+        run: |
+          python vpngate.py
+          if [ -s public/nodes.txt ]; then
+            grep -E "日本|韩国" public/nodes.txt > /tmp/keep.txt || true
+            if [ -s /tmp/keep.txt ]; then mv /tmp/keep.txt public/nodes.txt; echo "ONLY_PATTERN_MARK 已过滤为 日本|韩国：$(wc -l < public/nodes.txt) 行"; else echo "::warning::过滤器没命中，保留全部国家"; fi
+          fi
 
       - name: Ensure GitHub Pages is enabled
         env:
