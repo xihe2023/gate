@@ -75,6 +75,9 @@ jobs:
             if [ -s /tmp/keep.txt ]; then mv /tmp/keep.txt public/nodes.txt; echo "ONLY_PATTERN_MARK 已过滤为 日本|韩国：$(wc -l < public/nodes.txt) 行"; else echo "::warning::过滤器没命中，保留全部国家"; fi
           fi
 
+      - name: Build client subscription
+        run: python build_sub.py
+
       - name: Ensure GitHub Pages is enabled
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -129,5 +132,7 @@ jobs:
 
       - name: Show site URL
         run: |
-          echo "订阅地址：https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/nodes.txt"
+          echo "订阅地址（base64，Shadowrocket/v2rayN 自定义订阅）：https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/sub.txt"
+          echo "明文节点表：https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/sub_plain.txt"
+          echo "混合格式：  https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/nodes.txt"
           echo "仪表盘：  https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
