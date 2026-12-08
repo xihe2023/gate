@@ -74,6 +74,7 @@ jobs:
             grep -E "日本|韩国" public/nodes.txt > /tmp/keep.txt || true
             if [ -s /tmp/keep.txt ]; then mv /tmp/keep.txt public/nodes.txt; echo "ONLY_PATTERN_MARK 已过滤为 日本|韩国：$(wc -l < public/nodes.txt) 行"; else echo "::warning::过滤器没命中，保留全部国家"; fi
           fi
+          python filter_data.py
 
       - name: Build client subscription
         run: python build_sub.py
